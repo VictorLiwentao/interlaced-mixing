@@ -1,6 +1,6 @@
 # The forward bound and the noise estimate in Lean
 
-The declarations below are in `Interlaced.Cut`. They formalize the construction in [Section 2](paper/paper.pdf#page=2), the forward bound in [Section 3](paper/paper.pdf#page=3), and the estimate for output noise used in [Section 4](paper/paper.tex).
+The declarations below are in `Interlaced.Cut`. They formalize the construction in [Section 2](paper/paper.pdf#page=3), the forward bound in [Section 3](paper/paper.pdf#page=3), and the estimate for output noise used in [Section 4](paper/paper.tex).
 
 ## One probability space for every cut
 
