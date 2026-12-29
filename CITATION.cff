@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript. See citation.bib for BibTeX."
+title: "A uniformly mixing binary sequence with maximal interlaced correlation"
+authors:
+  - family-names: Li
+    given-names: Wentao
+  - name: "ChatGPT (OpenAI)"
+repository-code: "https://github.com/VictorLiwentao/interlaced-mixing"
+license: Apache-2.0
+abstract: "A stationary sequence of fair signs has forward uniform mixing with maximal interlaced correlation at every positive gap."
+keywords: ["probability", "stationary sequences", "uniform mixing", "maximal correlation"]
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Li
+      given-names: Wentao
+  title: "A uniformly mixing binary sequence with maximal interlaced correlation"
+  year: 2026
+  date-released: "2026-12-29"
+  url: "https://github.com/VictorLiwentao/interlaced-mixing/blob/main/paper/paper.pdf"
+  notes: "First draft December 26, 2026. Revised December 29, 2026. See the manuscript for AI contributions."

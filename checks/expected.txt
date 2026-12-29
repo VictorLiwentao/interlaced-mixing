@@ -1,0 +1,8 @@
+gap 1: maximum conditional TV = 23/13140, input diameter = 3/32
+gap 2: maximum conditional TV = 11/14600, input diameter = 1/16
+gap 3: maximum conditional TV = 33/130744, input diameter = 3/128
+gap 4: maximum conditional TV = 0, input diameter = 3/256
+gap 5: maximum conditional TV = 0, input diameter = 0
+130560 conditional law comparisons on the three-scale truncation
+35904 exact progression and boundary calculations
+Fourth moments and clipping bounds checked at nine dyadic scales
