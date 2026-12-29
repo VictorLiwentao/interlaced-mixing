@@ -48,6 +48,7 @@ The Python script checks the file hashes, finite calculations and PDF rebuild. T
 | Manuscript | Contents |
 | :--- | :--- |
 | [December 26 draft, archived December 29](https://github.com/VictorLiwentao/math/blob/804a07995a7abb056bd653d0f52bec2808c969b2/docs/research-notes/interlaced-mixing/paper.pdf) | Construction, common-term estimate and event dependence |
-| [December 29 standalone revision](paper/paper.pdf) | Observation diagram, explicit comparison of conditional laws, correlation estimate and updated references |
+| [December 29 standalone revision](https://github.com/VictorLiwentao/interlaced-mixing/blob/17708d9dff00b9d605ce87a56c3554baf3bb57e7/paper/paper.pdf) | Observation diagram, explicit comparison of conditional laws, correlation estimate and updated references |
+| [December 29 edition with Lean links](paper/paper.pdf) | Theorem A and additional declarations |
 
 Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the construction and wrote the proof. OpenAI Codex revised the exposition and checked finite instances of the estimates. OpenAI Codex agents developed the Lean formalization.

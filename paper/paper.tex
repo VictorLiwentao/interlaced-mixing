@@ -465,11 +465,25 @@ limit theorem for $S_N$. The Gaussian limit here concerns this
 particular binary process. The general central limit questions
 discussed after Question~2 in \cite{B05} are separate.
 
+\newcommand{\proofsrc}{\repo/blob/17708d9dff00b9d605ce87a56c3554baf3bb57e7}
+\Needspace{9\baselineskip}
+\medskip\noindent\textbf{Formalization.}
+The Lean 4 declaration
+\href{\proofsrc/Interlaced.lean\#L32}{\texttt{Interlaced.theoremA}}
+proves Theorem~\ref{main} for the explicit two-sided process, including
+the bound $\phi(n)\le\sqrt2(\log n)^{-1/4}$ for $n\ge2$.
+The proof identifies the observed $\sigma$-fields in the cut and
+progression arguments on the same probability space.
+The \href{\proofsrc/Interlaced/Support.lean\#L19}{finite-pattern bound}
+and the \href{\proofsrc/Interlaced.lean\#L56}{variance and Gaussian limits}
+have separate declarations. The
+\href{\proofsrc/LEAN.md}{proof guide} gives the definitions and replay commands.
+
 \medskip\noindent\textbf{Contributions and provenance.}
 Wentao Li initiated the investigation. The
 \href{\prior}{earlier manuscript} credits Wentao Li and ChatGPT
 (OpenAI). ChatGPT developed the construction and wrote the proof.
-OpenAI Codex revised the exposition and checked finite instances of
+OpenAI Codex agents developed the Lean companion, revised the exposition and checked finite instances of
 the estimates in the \href{\repo}{accompanying repository}.
 
 \Needspace{16\baselineskip}
