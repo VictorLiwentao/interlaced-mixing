@@ -2,7 +2,7 @@
 
 Wentao Li · December 29, 2026
 
-[**Paper**](paper/paper.pdf) · [LaTeX](paper/paper.tex) · [Proof guide and checks](VERIFICATION.md) · [BibTeX](citation.bib) · [Versions](#versions)
+[**Paper**](paper/paper.pdf) · [LaTeX](paper/paper.tex) · [**Lean proof**](Interlaced.lean#L32) · [Proof guide and checks](VERIFICATION.md) · [BibTeX](citation.bib) · [Versions](#versions)
 
 **Does $\phi$-mixing imply $\rho^*$-mixing?** Theorem A gives a counterexample to [Bradley’s Question 2](https://arxiv.org/pdf/math/0511078#page=8). A strictly stationary sequence of fair signs satisfies
 
@@ -26,13 +26,22 @@ Across a single time gap, even a rare event in the past has little effect on the
 
 **Scope.** The example concerns general stationary sequences and forward uniform mixing. Bradley’s [Question 5](https://arxiv.org/abs/math/0511078) asks about Markov chains, where [Okechukwu’s Theorem 1.1](https://hexagonmath.org/2612.08917v1) gives a positive implication. The paper discusses the related work of He, Liu and Shmalo.
 
+## Lean verification
+
+[Theorem A](Interlaced.lean#L32) is proved in Lean 4 for one explicit stationary process. The proof includes the uniform mixing estimate, both maximal dependence coefficients and the four limits for every positive spacing. It also establishes the [consecutive-sum variance and central limit theorem](Interlaced.lean#L56) and a [positive lower bound for every finite sign pattern](Interlaced/Support.lean#L19).
+
+[Paper-to-Lean guide](LEAN.md) · [Forward mixing argument](LEAN-CUT.md) · [Axiom audit](Audit.lean)
+
 ## Reproduce
 
 ```sh
 python3 verify.py
+lake exe cache get
+lake build
+lake env lean Audit.lean
 ```
 
-The verifier checks file hashes, runs finite tests and rebuilds the PDF in a temporary directory. The infinite-process argument is a written proof. This repository contains no Lean formalization.
+The Python script checks the file hashes, finite calculations and PDF rebuild. The Lake commands use the pinned Lean 4.35.0 and mathlib dependencies to build the formalization and print the axiom report.
 
 ## Versions
 
@@ -41,4 +50,4 @@ The verifier checks file hashes, runs finite tests and rebuilds the PDF in a tem
 | [December 26 draft, archived December 29](https://github.com/VictorLiwentao/math/blob/804a07995a7abb056bd653d0f52bec2808c969b2/docs/research-notes/interlaced-mixing/paper.pdf) | Construction, common-term estimate and event dependence |
 | [December 29 standalone revision](paper/paper.pdf) | Observation diagram, explicit comparison of conditional laws, correlation estimate and updated references |
 
-Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the construction and wrote the proof. OpenAI Codex revised the exposition and checked finite instances of the estimates.
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the construction and wrote the proof. OpenAI Codex revised the exposition and checked finite instances of the estimates. OpenAI Codex agents developed the Lean formalization.

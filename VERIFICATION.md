@@ -17,6 +17,12 @@ Question 5 concerns Markov chains. [Okechukwu](https://hexagonmath.org/2612.0891
 5. **Order of limits.** [Section 5](paper/paper.pdf#page=6) first fixes the gap $h$ and uses two residues modulo $2h$. The common term has norm proportional to $\sqrt N\log\log N/h$ and the error is of order $\sqrt N$. At each sample length both normalized sums approximate the same unit vector in $L^2$, which varies with the sample length. The supremum of correlations is one at each fixed gap, without requiring equality for any finite pair of sums.
 6. **Event dependence.** The limiting Gaussian pair lies on the diagonal and has no mass on either coordinate axis. Positive-sum events thus have limiting covariance $1/4$. The final variance and central limit statements concern this example only.
 
+## Lean verification
+
+[Theorem A](Interlaced.lean#L32) is proved in Lean 4 for one explicit stationary process. The proof includes the uniform mixing estimate, both maximal dependence coefficients and the four limits for every positive spacing. It also establishes the [consecutive-sum variance and central limit theorem](Interlaced.lean#L56) and a [positive lower bound for every finite sign pattern](Interlaced/Support.lean#L19).
+
+[Paper-to-Lean guide](LEAN.md) · [Forward mixing argument](LEAN-CUT.md) · [Axiom audit](Audit.lean)
+
 ## Finite checks
 
 [windows.py](checks/windows.py) tests 130,560 conditional-law comparisons in a three-scale truncation, 35,904 exact integer calculations of progression coefficients and boundary losses, and fourth moments and clipping estimates at nine scales. The probability comparisons use tolerance $10^{-12}$.
@@ -36,4 +42,4 @@ This verifies [SHA256SUMS](SHA256SUMS), runs the finite checks, compares their [
 - `python3 verify.py --checks-only` checks the files and finite computations without TeX.
 - `python3 verify.py --build local.pdf` builds a separate PDF at a new path for comparison.
 
-The scripts do not check the general theorem in a proof assistant.
+See [the Lean guide](LEAN.md) for the separate proof build and dependency checks.
