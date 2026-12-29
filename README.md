@@ -19,7 +19,7 @@ Across a single time gap, even a rare event in the past has little effect on the
 | Question | Argument |
 | :--- | :--- |
 | How do the observation patterns differ? | [Figure 1](paper/paper.pdf#page=2) contrasts a single gap with many alternating observations. |
-| How is a sign generated? | [Section 2](paper/paper.pdf#page=2) uses a fresh coin whose bias depends on clipped averages of hidden signs. |
+| How is a sign generated? | [Section 2](paper/paper.pdf#page=3) uses a fresh coin whose bias depends on clipped averages of hidden signs. |
 | Why are rare events covered? | [Section 3](paper/paper.pdf#page=3) first compares every pair of possible past inputs, then averages over the pasts consistent with an event. |
 | What can both observers recover? | [Lemma 4.1](paper/paper.pdf#page=5) isolates the same leading random term in both sums. |
 | Why is the supremum one? | [Section 5](paper/paper.pdf#page=6) fixes the spacing before sending the sample length to infinity. |
@@ -49,6 +49,7 @@ The Python script checks the file hashes, finite calculations and PDF rebuild. T
 | :--- | :--- |
 | [December 26 draft, archived December 29](https://github.com/VictorLiwentao/math/blob/804a07995a7abb056bd653d0f52bec2808c969b2/docs/research-notes/interlaced-mixing/paper.pdf) | Construction, common-term estimate and event dependence |
 | [December 29 standalone revision](https://github.com/VictorLiwentao/interlaced-mixing/blob/17708d9dff00b9d605ce87a56c3554baf3bb57e7/paper/paper.pdf) | Observation diagram, explicit comparison of conditional laws, correlation estimate and updated references |
-| [December 29 edition with Lean links](paper/paper.pdf) | Theorem A and additional declarations |
+| [December 29 edition with Lean links](https://github.com/VictorLiwentao/interlaced-mixing/blob/4c517403f6f3157f99fb8253e53f471f233ea0c0/paper/paper.pdf) | Theorem A and additional declarations |
+| [December 29 manuscript with proof map](paper/paper.pdf) | Why the two observations differ, equivalence of the observed fields and a linked Lean proof map |
 
 Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the construction and wrote the proof. OpenAI Codex revised the exposition and checked finite instances of the estimates. OpenAI Codex agents developed the Lean formalization.

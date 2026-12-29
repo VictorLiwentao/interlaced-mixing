@@ -5,7 +5,7 @@
 % All figures are typeset directly by pdfLaTeX.
 \newcommand{\DoNotLoadEpstopdf}{}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage{booktabs,lmodern,mathtools,amssymb,microtype,xcolor}
 \usepackage[letterpaper,textwidth=6.24in,textheight=8.97in,headheight=14pt,headsep=17pt,footskip=28pt,top=1.06in]{geometry}
 \definecolor{ink}{HTML}{114765}
 \usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
@@ -135,6 +135,17 @@ sample alternately at spacing $h$. Every pair of observations from
 different sets is at distance at least $h$.}
 \label{cuts}
 \end{figure}
+
+\subsection{Why the two observations differ}
+For a single cut we must control even the most unfavorable past.
+At a fixed scale, clipping bounds the largest possible bias, and
+only a window's length of future observations can feel that past.
+We add the resulting bounds in the space of square-summable
+sequences. For the progression sums, the relevant calculation is
+instead an average over the hidden signs. Clipping is then rare.
+Each scale contributes a multiple of the \emph{same} hidden sum,
+so the coefficients add before we square. Sections~\ref{cut}
+and~\ref{progression} quantify this difference.
 
 \subsection{Conventions and scope}\label{scope}
 For $S\subseteq\Z$ let $\F_S=\sigma(X_t:t\in S)$, with intervals
@@ -466,25 +477,67 @@ particular binary process. The general central limit questions
 discussed after Question~2 in \cite{B05} are separate.
 
 \newcommand{\proofsrc}{\repo/blob/17708d9dff00b9d605ce87a56c3554baf3bb57e7}
-\Needspace{9\baselineskip}
-\medskip\noindent\textbf{Formalization.}
-The Lean 4 declaration
-\href{\proofsrc/Interlaced.lean\#L32}{\texttt{Interlaced.theoremA}}
-proves Theorem~\ref{main} for the explicit two-sided process, including
-the bound $\phi(n)\le\sqrt2(\log n)^{-1/4}$ for $n\ge2$.
-The proof identifies the observed $\sigma$-fields in the cut and
-progression arguments on the same probability space.
-The \href{\proofsrc/Interlaced/Support.lean\#L19}{finite-pattern bound}
-and the \href{\proofsrc/Interlaced.lean\#L56}{variance and Gaussian limits}
-have separate declarations. The
-\href{\proofsrc/LEAN.md}{proof guide} gives the definitions and replay commands.
+\section{The two observations in Lean}\label{formal}
+A dependence coefficient changes if an observer is given more
+information. The distinction matters here. Conditioning on the hidden
+signs in the proof of Proposition~\ref{mixing} is legitimate only if
+we return to the $\sigma$-fields of the observed process when we
+take the supremum. The formal proof makes this step explicit.
+
+\subsection{One process, two descriptions}
+The product estimate in Section~\ref{cut} works with Boolean paths.
+The correlation argument in Section~\ref{finish} uses real signs.
+At each time the two readings are measurable functions of each
+other. Taking the supremum of their coordinate $\sigma$-fields
+therefore gives the same $\sigma$-field for \emph{every} set of
+times. This includes the two infinite half-lines in the definition
+of $\phi$. The equality
+\href{\proofsrc/Interlaced/Process.lean}{\texttt{phi\_eq}} transports
+the bound on the Boolean paths to the very process whose sums
+appear in \eqref{sums}.
+
+The formal statement of Theorem~\ref{main} fixes this process and
+has no hypotheses. Its estimate is
+$\phi(n)\le\sqrt2(\log n)^{-1/4}$ for $n\ge2$. For each $h>0$ it
+gives both supremum identities, the correlation limit and the
+three event limits. Only the lower bounds on the suprema use
+finite progressions. The upper bounds allow arbitrary separated
+sets and, for $\rho^*$, all square-integrable readings of positive
+variance.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical step & Lean declaration\\
+\midrule
+Comparison of product laws & \href{\proofsrc/Interlaced/Hellinger.lean\#L183}{\texttt{product\_tv\_sq\_le}}\\
+Squared effect of the past & \href{\proofsrc/Interlaced/Hellinger.lean\#L680}{\texttt{movingMean\_energy\_tsum}}\\
+Linear boundary error & \href{\proofsrc/Interlaced/Boundary.lean\#L165}{\texttt{linear\_boundary}}\\
+Clipped-window error & \href{\proofsrc/Interlaced/Windows.lean\#L189}{\texttt{clipping\_variance}}\\
+Lemma~\ref{common} for all residue classes &
+\href{\proofsrc/Interlaced.lean\#L25}{\texttt{commonTerm\_process}}\\
+Theorem~\ref{main} & \href{\proofsrc/Interlaced.lean\#L32}{\texttt{Interlaced.theoremA}}\\
+Variance and Gaussian limit & \href{\proofsrc/Interlaced.lean\#L56}{\texttt{consecutive\_process}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Reproducing the proof}
+The links above refer to
+\href{\repo/tree/17708d9dff00b9d605ce87a56c3554baf3bb57e7}{revision \texttt{17708d9}}.
+With Lean~4.35.0 and the pinned mathlib, run
+\texttt{lake exe cache get}, \texttt{lake build} and
+\texttt{lake env lean Audit.lean}. The
+\href{\proofsrc/Audit.lean}{audit} prints the theorem type and
+axiom dependencies. The \href{\proofsrc/LEAN.md}{proof guide}
+also records the index shifts between the two constructions
+and the \href{\proofsrc/Interlaced/Support.lean\#L19}{finite-pattern bound}.
 
 \medskip\noindent\textbf{Contributions and provenance.}
-Wentao Li initiated the investigation. The
-\href{\prior}{earlier manuscript} credits Wentao Li and ChatGPT
-(OpenAI). ChatGPT developed the construction and wrote the proof.
-OpenAI Codex agents developed the Lean companion, revised the exposition and checked finite instances of
-the estimates in the \href{\repo}{accompanying repository}.
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed
+the construction and drafted the \href{\prior}{original proof}.
+OpenAI Codex agents formalized the results in Lean~4, checked
+finite examples and revised the manuscript.
 
 \Needspace{16\baselineskip}
 \phantomsection\addcontentsline{toc}{section}{References}
